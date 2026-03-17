@@ -1,0 +1,96 @@
+<!--components/clothes-picker/clothes-picker.wxml-->
+<view class="picker-mask" catchtouchmove="preventTouchMove" bindtap="onCancel">
+  <view class="picker-container" catchtap="preventBubble">
+    <!-- 头部 -->
+    <view class="picker-header">
+      <text class="picker-title">选择单品</text>
+      <view class="header-actions">
+        <text class="selected-count" wx:if="{{selectedItems.length > 0}}">已选 {{selectedItems.length}}/{{maxSelect}}</text>
+        <text class="done-btn" bindtap="onConfirm">确定</text>
+      </view>
+    </view>
+
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <input 
+        class="search-input" 
+        placeholder="搜索单品..."
+        value="{{keyword}}"
+        bindinput="onSearch"
+        confirm-type="search"
+      />
+    </view>
+
+    <!-- 分类筛选 -->
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category-list">
+        <view 
+          class="category-item {{currentType === '' ? 'active' : ''}}" 
+          bindtap="onTypeChange" 
+          data-type=""
+        >全部</view>
+        <view 
+          class="category-item {{currentType === item ? 'active' : ''}}" 
+          wx:for="{{types}}" 
+          wx:key="*this"
+          bindtap="onTypeChange" 
+          data-type="{{item}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- 单品列表 -->
+    <scroll-view class="clothes-scroll" scroll-y>
+      <view class="clothes-grid">
+        <view 
+          class="clothes-item {{item._selected ? 'selected' : ''}}" 
+          wx:for="{{displayList}}" 
+          wx:key="id"
+          bindtap="toggleItem"
+          data-item="{{item}}"
+          data-index="{{index}}"
+        >
+          <image 
+            class="clothes-image" 
+            src="{{item.image || '/assets/images/default-cloth.png'}}" 
+            mode="aspectFill"
+            lazy-load
+          ></image>
+          <view class="clothes-name">{{item.name}}</view>
+          <view class="clothes-type">{{item.type}}</view>
+          
+          <!-- 选中标记 -->
+          <view class="select-mark" wx:if="{{item._selected}}">
+            <text class="check-icon">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{displayList.length === 0 && !loading}}">
+        <text class="empty-text">{{keyword ? '没有找到匹配的单品' : '还没有添加单品'}}</text>
+        <view class="empty-btn" wx:if="{{!keyword}}" bindtap="goToAdd">去添加</view>
+      </view>
+
+      <!-- 加载状态 -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+    </scroll-view>
+
+    <!-- 底部已选预览 -->
+    <view class="selected-preview" wx:if="{{selectedItems.length > 0}}">
+      <scroll-view class="selected-scroll" scroll-x>
+        <view class="selected-list">
+          <view class="selected-item" wx:for="{{selectedItems}}" wx:key="id">
+            <image class="selected-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
+            <view class="remove-btn" catchtap="removeItem" data-id="{{item.id}}">
+              <text class="remove-icon">×</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

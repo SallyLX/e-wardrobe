@@ -123,6 +123,13 @@ Page({
     })
   },
 
+  // 跳转到搭配记录页面
+  goToOutfitRecord() {
+    wx.navigateTo({
+      url: '/pages/outfit-record/outfit-record'
+    })
+  },
+
   // 跳转到衣橱页面
   goToWardrobe() {
     wx.switchTab({

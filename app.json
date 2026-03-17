@@ -4,7 +4,8 @@
     "pages/wardrobe/wardrobe",
     "pages/add/add",
     "pages/mine/mine",
-    "pages/detail/detail"
+    "pages/detail/detail",
+    "pages/outfit-record/outfit-record"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "clothes-picker": "/components/clothes-picker/clothes-picker"
+  },
+  "navigationBarTitleText": "记录穿搭"
+}

@@ -1,0 +1,278 @@
+/* components/clothes-picker/clothes-picker.wxss */
+
+.picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.picker-container {
+  width: 100%;
+  height: 80vh;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* 头部 */
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.selected-count {
+  font-size: 24rpx;
+  color: #1296db;
+  margin-right: 20rpx;
+}
+
+.done-btn {
+  font-size: 28rpx;
+  color: #1296db;
+  font-weight: bold;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.search-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #f5f5f5;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+/* 分类筛选 */
+.category-scroll {
+  white-space: nowrap;
+  padding: 0 30rpx 20rpx;
+  background: #fff;
+}
+
+.category-list {
+  display: inline-flex;
+  gap: 16rpx;
+}
+
+.category-item {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  background: #f5f5f5;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.category-item.active {
+  background: #1296db;
+  color: #fff;
+}
+
+/* 单品列表 */
+.clothes-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.clothes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  padding: 20rpx;
+}
+
+.clothes-item {
+  position: relative;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 12rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.clothes-item.selected {
+  border-color: #1296db;
+  background: #e6f7ff;
+}
+
+.clothes-item:active {
+  transform: scale(0.98);
+}
+
+.clothes-image {
+  width: 100%;
+  height: 180rpx;
+  border-radius: 8rpx;
+  background: #eee;
+}
+
+.clothes-name {
+  font-size: 24rpx;
+  color: #333;
+  margin-top: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clothes-type {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.select-mark {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #1296db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-btn {
+  padding: 16rpx 40rpx;
+  background: #1296db;
+  color: #fff;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #e6f7ff;
+  border-top-color: #1296db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 底部已选预览 */
+.selected-preview {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.selected-scroll {
+  white-space: nowrap;
+}
+
+.selected-list {
+  display: inline-flex;
+  gap: 16rpx;
+}
+
+.selected-item {
+  position: relative;
+  width: 100rpx;
+  height: 100rpx;
+}
+
+.selected-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+  background: #eee;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-icon {
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 1;
+}

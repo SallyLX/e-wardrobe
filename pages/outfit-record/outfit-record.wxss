@@ -1,0 +1,276 @@
+/* pages/outfit-record/outfit-record.wxss */
+
+.outfit-record-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 140rpx;
+}
+
+/* 区块通用样式 */
+.section-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.item-count {
+  font-size: 24rpx;
+  color: #1296db;
+}
+
+/* 日期选择 */
+.date-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+}
+
+.date-text {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.date-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 已选单品区域 */
+.items-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.items-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.item-card {
+  position: relative;
+  width: calc(50% - 8rpx);
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.item-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 16rpx;
+  overflow: hidden;
+}
+
+.item-name {
+  font-size: 26rpx;
+  color: #333;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 6rpx;
+}
+
+.item-type {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.item-remove {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+}
+
+.remove-icon {
+  font-size: 32rpx;
+  color: #666;
+  line-height: 1;
+}
+
+/* 添加按钮 */
+.add-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  background: #e6f7ff;
+  border-radius: 12rpx;
+  border: 2rpx dashed #1296db;
+}
+
+.add-item-btn:active {
+  background: #d6f0ff;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  color: #1296db;
+  margin-right: 12rpx;
+}
+
+.add-text {
+  font-size: 28rpx;
+  color: #1296db;
+}
+
+/* 空状态 */
+.empty-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+/* 备注区域 */
+.note-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  position: relative;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 20rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.note-count {
+  position: absolute;
+  right: 40rpx;
+  bottom: 40rpx;
+  font-size: 22rpx;
+  color: #ccc;
+}
+
+/* 场合标签 */
+.tags-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-item {
+  padding: 16rpx 28rpx;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #666;
+  border: 2rpx solid transparent;
+}
+
+.tag-item.selected {
+  background: #e6f7ff;
+  color: #1296db;
+  border-color: #1296db;
+}
+
+.tag-item:active {
+  opacity: 0.8;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.08);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.btn-cancel {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.btn-cancel:active {
+  background: #e8e8e8;
+}
+
+.btn-save {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1296db 0%, #36cfc9 100%);
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  color: #fff;
+}
+
+.btn-save:active {
+  opacity: 0.9;
+}
+
+.btn-save.disabled {
+  background: #ccc;
+}

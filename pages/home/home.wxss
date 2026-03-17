@@ -334,6 +334,11 @@
   background: #f0f5ff;
 }
 
+.outfit-icon {
+  background: linear-gradient(135deg, #722ed1 0%, #b37feb 100%);
+  color: #fff;
+}
+
 .spring-icon {
   background: #fff0f6;
 }

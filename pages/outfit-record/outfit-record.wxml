@@ -1,0 +1,92 @@
+<!--pages/outfit-record/outfit-record.wxml-->
+<view class="outfit-record-container">
+  <!-- 日期选择 -->
+  <view class="date-section">
+    <view class="section-label">穿搭日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange" end="{{today}}">
+      <view class="date-picker">
+        <text class="date-text">{{formattedDate}}</text>
+        <text class="date-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 已选单品区域 -->
+  <view class="items-section">
+    <view class="section-header">
+      <view class="section-label">已选单品</view>
+      <text class="item-count" wx:if="{{selectedItems.length > 0}}">{{selectedItems.length}} 件</text>
+    </view>
+    
+    <!-- 单品展示区 -->
+    <view class="items-display" wx:if="{{selectedItems.length > 0}}">
+      <view class="item-card" wx:for="{{selectedItems}}" wx:key="id">
+        <image class="item-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-type">{{item.type}}</text>
+        </view>
+        <view class="item-remove" catchtap="removeItem" data-index="{{index}}">
+          <text class="remove-icon">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view class="add-item-btn" bindtap="showClothesPicker">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加单品</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-items" wx:if="{{selectedItems.length === 0}}">
+      <text class="empty-text">还没有添加单品</text>
+      <text class="empty-hint">点击上方按钮选择今日穿搭</text>
+    </view>
+  </view>
+
+  <!-- 备注区域 -->
+  <view class="note-section">
+    <view class="section-label">备注（可选）</view>
+    <textarea 
+      class="note-input" 
+      placeholder="记录穿搭场合、心情等..."
+      maxlength="100"
+      value="{{note}}"
+      bindinput="onNoteInput"
+      show-count="{{false}}"
+    ></textarea>
+    <text class="note-count">{{note.length}}/100</text>
+  </view>
+
+  <!-- 场合标签 -->
+  <view class="tags-section">
+    <view class="section-label">场合标签</view>
+    <view class="tag-list">
+      <view 
+        class="tag-item {{item.selected ? 'selected' : ''}}" 
+        wx:for="{{occasions}}" 
+        wx:key="value"
+        bindtap="toggleOccasion"
+        data-index="{{index}}"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="btn-cancel" bindtap="onCancel">取消</view>
+    <view class="btn-save {{canSave ? '' : 'disabled'}}" bindtap="onSave">保存</view>
+  </view>
+</view>
+
+<!-- 单品选择抽屉 -->
+<clothes-picker 
+  wx:if="{{showPicker}}"
+  selected-ids="{{selectedIds}}"
+  max-select="{{10}}"
+  bind:confirm="onPickerConfirm"
+  bind:cancel="onPickerCancel"
+/>

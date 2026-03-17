@@ -94,6 +94,10 @@
   <view class="quick-actions">
     <view class="section-title">快捷操作</view>
     <view class="action-grid">
+      <view class="action-item" bindtap="goToOutfitRecord">
+        <view class="action-icon outfit-icon">O</view>
+        <text class="action-text">记录穿搭</text>
+      </view>
       <view class="action-item" bindtap="goToAdd">
         <view class="action-icon add-icon">+</view>
         <text class="action-text">添加衣物</text>
@@ -105,10 +109,6 @@
       <view class="action-item" bindtap="filterBySeason" data-season="春季">
         <view class="action-icon spring-icon">S</view>
         <text class="action-text">春季穿搭</text>
-      </view>
-      <view class="action-item" bindtap="filterBySeason" data-season="夏季">
-        <view class="action-icon summer-icon">Su</view>
-        <text class="action-text">夏季穿搭</text>
       </view>
     </view>
   </view>
