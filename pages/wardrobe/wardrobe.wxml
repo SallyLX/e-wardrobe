@@ -66,7 +66,7 @@
             </view>
             <view class="clothes-color" wx:if="{{item.color}}">
               <view class="color-dot" style="background-color: {{item.colorValue || item.color}}"></view>
-              <text class="color-text">{{item.color}}</text>
+              <text class="color-text">{{item.colorName || item.color}}</text>
             </view>
           </view>
         </view>

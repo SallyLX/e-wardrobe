@@ -291,6 +291,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 20rpx;
+  justify-content: center;
 }
 
 .action-item {

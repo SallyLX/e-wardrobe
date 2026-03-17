@@ -14,7 +14,7 @@
       <text class="tag tag-type">{{cloth.type}}</text>
       <view wx:if="{{cloth.color}}" class="tag tag-color">
         <view class="color-dot" style="background-color: {{cloth.colorValue || cloth.color}}"></view>
-        <text>{{cloth.color}}</text>
+        <text>{{cloth.colorName || cloth.color}}</text>
       </view>
     </view>
 
