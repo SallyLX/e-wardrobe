@@ -295,7 +295,9 @@
 .btn-reset {
   flex: 1;
   height: 88rpx;
-  line-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #fff;
   color: #666;
   font-size: 32rpx;
@@ -310,7 +312,9 @@
 .btn-submit {
   flex: 2;
   height: 88rpx;
-  line-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
   color: #fff;
   font-size: 32rpx;

@@ -158,6 +158,9 @@
 }
 
 .action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 12rpx 28rpx;
   border-radius: 30rpx;
   font-size: 26rpx;

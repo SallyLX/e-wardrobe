@@ -301,6 +301,9 @@
 }
 
 .empty-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20rpx 60rpx;
   background: linear-gradient(135deg, #1296db 0%, #36cfc9 100%);
   color: #fff;

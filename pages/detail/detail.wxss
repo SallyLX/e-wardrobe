@@ -103,6 +103,9 @@
 .btn-delete {
   width: 100%;
   height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #fff;
   color: #ff4d4f;
   border: 2rpx solid #ff4d4f;
