@@ -50,7 +50,7 @@
           <!-- 图片懒加载 -->
           <image 
             class="clothes-image" 
-            src="{{item.imageError ? '/assets/images/default-cloth.png' : (item.image || '/assets/images/default-cloth.png')}}" 
+            src="{{item.imageError ? '' : (item.image || '')}}" 
             mode="aspectFill"
             lazy-load
             bindload="onImageLoad"
@@ -78,7 +78,7 @@
       <view class="clothes-list-item" wx:for="{{displayList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
         <image 
           class="list-image" 
-          src="{{item.imageError ? '/assets/images/default-cloth.png' : (item.image || '/assets/images/default-cloth.png')}}" 
+          src="{{item.imageError ? '' : (item.image || '')}}" 
           mode="aspectFill"
           lazy-load
           bindload="onImageLoad"
@@ -113,7 +113,6 @@
 
     <!-- 空状态 -->
     <view class="empty-state" wx:if="{{displayList.length === 0 && !loading}}">
-      <image class="empty-icon" src="/assets/images/empty.png" mode="aspectFit"></image>
       <text class="empty-text">还没有衣物</text>
       <text class="empty-hint">点击下方"录入"添加第一件吧</text>
       <view class="empty-btn" bindtap="goToAdd">去添加</view>
