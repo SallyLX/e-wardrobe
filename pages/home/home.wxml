@@ -61,7 +61,7 @@
   <!-- 穿衣建议 -->
   <view class="advice-section" wx:if="{{clothingAdvice}}">
     <view class="advice-card">
-      <text class="advice-icon">💡</text>
+      <text class="advice-icon">!</text>
       <text class="advice-text">{{clothingAdvice}}</text>
     </view>
   </view>
@@ -99,15 +99,15 @@
         <text class="action-text">添加衣物</text>
       </view>
       <view class="action-item" bindtap="goToWardrobe">
-        <view class="action-icon wardrobe-icon">👕</view>
+        <view class="action-icon wardrobe-icon">W</view>
         <text class="action-text">我的衣橱</text>
       </view>
       <view class="action-item" bindtap="filterBySeason" data-season="春季">
-        <view class="action-icon spring-icon">🌸</view>
+        <view class="action-icon spring-icon">S</view>
         <text class="action-text">春季穿搭</text>
       </view>
       <view class="action-item" bindtap="filterBySeason" data-season="夏季">
-        <view class="action-icon summer-icon">☀️</view>
+        <view class="action-icon summer-icon">Su</view>
         <text class="action-text">夏季穿搭</text>
       </view>
     </view>

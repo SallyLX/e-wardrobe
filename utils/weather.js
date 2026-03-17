@@ -14,15 +14,15 @@ const WeatherType = {
   COLD: 'cold'          // 寒冷
 }
 
-// 天气图标映射
+// 天气图标映射（使用文字替代 emoji）
 const WeatherIcons = {
-  [WeatherType.SUNNY]: '☀️',
-  [WeatherType.CLOUDY]: '☁️',
-  [WeatherType.RAINY]: '🌧️',
-  [WeatherType.SNOWY]: '❄️',
-  [WeatherType.WINDY]: '💨',
-  [WeatherType.HOT]: '🔥',
-  [WeatherType.COLD]: '🥶'
+  [WeatherType.SUNNY]: 'Q',
+  [WeatherType.CLOUDY]: 'Y',
+  [WeatherType.RAINY]: 'Y',
+  [WeatherType.SNOWY]: 'X',
+  [WeatherType.WINDY]: 'F',
+  [WeatherType.HOT]: 'R',
+  [WeatherType.COLD]: 'L'
 }
 
 // 天气名称映射
