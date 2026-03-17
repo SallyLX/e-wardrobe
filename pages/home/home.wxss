@@ -34,12 +34,228 @@
   opacity: 0.9;
 }
 
+/* ========== v0.2.0 新增样式 ========== */
+
+/* 今日推荐区域 */
+.today-section {
+  margin: -20rpx 20rpx 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+  padding: 12rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.weather-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.weather-temp {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1296db;
+  margin-right: 8rpx;
+}
+
+.weather-desc {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 推荐穿搭卡片 */
+.recommendation-card {
+  background: #fafafa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.outfit-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.outfit-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.outfit-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+  margin-bottom: 12rpx;
+}
+
+.outfit-label {
+  font-size: 22rpx;
+  color: #666;
+  background: #fff;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.outfit-empty {
+  opacity: 0.6;
+}
+
+.empty-placeholder {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+  border: 2rpx dashed #ccc;
+}
+
+.recommendation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.recommendation-tip {
+  font-size: 24rpx;
+  color: #666;
+  flex: 1;
+}
+
+.recommendation-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.change-btn {
+  background: linear-gradient(135deg, #1296db 0%, #36cfc9 100%);
+  color: #fff;
+}
+
+/* 无推荐 */
+.no-recommendation {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.no-rec-text {
+  font-size: 28rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.add-btn {
+  display: inline-block;
+  padding: 16rpx 40rpx;
+  background: linear-gradient(135deg, #1296db 0%, #36cfc9 100%);
+  color: #fff;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+}
+
+/* 加载中 */
+.loading-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+  margin: -20rpx 20rpx 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e6f7ff;
+  border-top-color: #1296db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 穿衣建议 */
+.advice-section {
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.advice-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #fffbe6 0%, #fff7e6 100%);
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.advice-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.advice-text {
+  font-size: 26rpx;
+  color: #8c6e00;
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* ========== 原有样式 ========== */
+
 /* 统计卡片 */
 .stats-section {
   display: flex;
   justify-content: space-around;
   padding: 30rpx 20rpx;
-  margin: -20rpx 20rpx 20rpx;
+  margin: 0 20rpx 20rpx;
   background: #fff;
   border-radius: 16rpx;
   box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
@@ -66,13 +282,6 @@
 /* 快捷操作 */
 .quick-actions {
   padding: 20rpx;
-}
-
-.section-title {
-  font-size: 32rpx;
-  font-weight: bold;
-  margin-bottom: 20rpx;
-  color: #333;
 }
 
 .action-grid {

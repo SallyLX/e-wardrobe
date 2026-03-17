@@ -2,8 +2,13 @@
 App({
   globalData: {
     userInfo: null,
-    clothesList: [], // 衣物列表
-    filteredList: [] // 筛选后的列表
+    clothesList: [],      // 衣物列表
+    filteredList: [],     // 筛选后的列表
+    
+    // v0.2.0 新增
+    weatherCache: null,   // 天气缓存
+    lastWeatherUpdate: 0, // 天气更新时间戳
+    recommendationCache: null // 推荐缓存
   },
 
   onLaunch() {
@@ -31,13 +36,16 @@ App({
     wx.setStorageSync('clothesList', clothes)
     this.globalData.clothesList = clothes
     this.globalData.filteredList = clothes
+    
+    // 清除推荐缓存（数据变化后需要重新推荐）
+    this.globalData.recommendationCache = null
   },
 
   // 添加衣物
   addCloth(cloth) {
     const clothes = this.globalData.clothesList
     cloth.id = Date.now().toString()
-    cloth.createTime = new Date().toLocaleString()
+    cloth.createTime = new Date().toLocaleString('zh-CN')
     clothes.push(cloth)
     this.saveClothesData(clothes)
     return cloth
@@ -56,6 +64,7 @@ App({
     const index = clothes.findIndex(item => item.id === cloth.id)
     if (index !== -1) {
       clothes[index] = cloth
+      cloth.updateTime = new Date().toLocaleString('zh-CN')
       this.saveClothesData(clothes)
     }
   },
@@ -72,7 +81,65 @@ App({
       result = result.filter(item => item.type === filters.type)
     }
     
+    if (filters.color && filters.color !== 'all') {
+      result = result.filter(item => item.color === filters.color)
+    }
+    
     this.globalData.filteredList = result
     return result
+  },
+
+  // 搜索衣物
+  searchClothes(keyword) {
+    if (!keyword) return this.globalData.clothesList
+    
+    const lowerKeyword = keyword.toLowerCase()
+    return this.globalData.clothesList.filter(item => {
+      return (item.name && item.name.toLowerCase().includes(lowerKeyword)) ||
+             (item.type && item.type.toLowerCase().includes(lowerKeyword)) ||
+             (item.season && item.season.toLowerCase().includes(lowerKeyword)) ||
+             (item.color && item.color.toLowerCase().includes(lowerKeyword))
+    })
+  },
+
+  // 获取衣物详情
+  getClothById(id) {
+    return this.globalData.clothesList.find(item => item.id === id)
+  },
+
+  // 统计数据
+  getStatistics() {
+    const clothes = this.globalData.clothesList
+    
+    return {
+      total: clothes.length,
+      bySeason: {
+        spring: clothes.filter(item => item.season === '春季').length,
+        summer: clothes.filter(item => item.season === '夏季').length,
+        autumn: clothes.filter(item => item.season === '秋季').length,
+        winter: clothes.filter(item => item.season === '冬季').length
+      },
+      byType: this.groupByType(clothes),
+      recentAdded: [...clothes].reverse().slice(0, 5)
+    }
+  },
+
+  // 按类型分组
+  groupByType(clothes) {
+    const types = ['上衣', '裤子', '裙子', '外套', '鞋子', '配饰']
+    const result = {}
+    
+    types.forEach(type => {
+      result[type] = clothes.filter(item => item.type === type).length
+    })
+    
+    return result
+  },
+
+  // 清除所有缓存
+  clearCache() {
+    this.globalData.weatherCache = null
+    this.globalData.recommendationCache = null
+    this.globalData.lastWeatherUpdate = 0
   }
 })

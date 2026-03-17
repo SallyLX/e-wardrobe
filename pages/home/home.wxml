@@ -9,6 +9,63 @@
     <text class="sub-text">今天穿什么？</text>
   </view>
 
+  <!-- v0.2.0: 今日推荐区域 -->
+  <view class="today-section" wx:if="{{!loading && weather}}">
+    <view class="section-header">
+      <text class="section-title">今日推荐</text>
+      <view class="weather-info" bindtap="onRefreshWeather">
+        <text class="weather-icon">{{weather.icon}}</text>
+        <text class="weather-temp">{{weather.temp}}°C</text>
+        <text class="weather-desc">{{weather.name}}</text>
+      </view>
+    </view>
+    
+    <!-- 推荐穿搭 -->
+    <view class="recommendation-card" wx:if="{{recommendation.success}}">
+      <view class="outfit-grid">
+        <view class="outfit-item" wx:for="{{recommendation.outfit}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+          <image class="outfit-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="outfit-label">{{item.type}}</view>
+        </view>
+        
+        <!-- 空位占位 -->
+        <view class="outfit-item outfit-empty" wx:for="{{4 - recommendation.outfit.length}}" wx:key="index">
+          <view class="empty-placeholder">+</view>
+          <view class="outfit-label">待添加</view>
+        </view>
+      </view>
+      
+      <view class="recommendation-footer">
+        <text class="recommendation-tip">{{weather.advice}}</text>
+        <view class="recommendation-actions">
+          <view class="action-btn change-btn" bindtap="changeRecommendation">
+            <text>换一套</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 无推荐时的提示 -->
+    <view class="no-recommendation" wx:else>
+      <text class="no-rec-text">{{recommendation.message}}</text>
+      <view class="add-btn" bindtap="goToAdd">去添加</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在获取今日推荐...</text>
+  </view>
+
+  <!-- 穿衣建议 -->
+  <view class="advice-section" wx:if="{{clothingAdvice}}">
+    <view class="advice-card">
+      <text class="advice-icon">💡</text>
+      <text class="advice-text">{{clothingAdvice}}</text>
+    </view>
+  </view>
+
   <!-- 统计卡片 -->
   <view class="stats-section">
     <view class="stat-card">
@@ -61,7 +118,7 @@
     <view class="section-title">最近添加</view>
     <view class="recent-list" wx:if="{{recentList.length > 0}}">
       <view class="recent-item" wx:for="{{recentList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-        <image class="recent-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
+        <image class="recent-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
         <view class="recent-info">
           <text class="recent-name">{{item.name}}</text>
           <view class="recent-tags">

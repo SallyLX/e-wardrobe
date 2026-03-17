@@ -14,36 +14,114 @@
         <text class="arrow">▼</text>
       </view>
     </picker>
-    <view class="filter-count">
-      <text>共 {{filteredList.length}} 件</text>
-    </view>
-  </view>
-
-  <!-- 衣物列表 -->
-  <view class="clothes-list" wx:if="{{filteredList.length > 0}}">
-    <view class="clothes-grid">
-      <view class="clothes-item" wx:for="{{filteredList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-        <image class="clothes-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
-        <view class="clothes-info">
-          <text class="clothes-name">{{item.name}}</text>
-          <view class="clothes-tags">
-            <text class="tag tag-season">{{item.season}}</text>
-            <text class="tag tag-type">{{item.type}}</text>
-          </view>
-          <view class="clothes-color" wx:if="{{item.color}}">
-            <view class="color-dot" style="background-color: {{item.colorValue || item.color}}"></view>
-            <text class="color-text">{{item.color}}</text>
-          </view>
-        </view>
+    <view class="filter-actions">
+      <!-- 排序按钮 -->
+      <view class="action-icon-btn" bindtap="toggleSort">
+        <text class="action-icon-text">{{sortBy === 'time' ? '⏱️' : sortBy === 'name' ? '🔤' : '📂'}}</text>
+      </view>
+      <!-- 切换视图按钮 -->
+      <view class="action-icon-btn" bindtap="toggleViewMode">
+        <text class="action-icon-text">{{viewMode === 'grid' ? '☰' : '▦'}}</text>
       </view>
     </view>
   </view>
 
-  <!-- 空状态 -->
-  <view class="empty-state" wx:else>
-    <image class="empty-icon" src="/assets/images/empty.png" mode="aspectFit"></image>
-    <text class="empty-text">还没有衣物</text>
-    <text class="empty-hint">点击下方"录入"添加第一件吧</text>
-    <view class="empty-btn" bindtap="goToAdd">去添加</view>
+  <!-- 数量统计 -->
+  <view class="count-bar">
+    <text class="count-text">共 {{filteredList.length}} 件</text>
+    <text class="sort-hint" wx:if="{{sortBy !== 'time'}}">
+      按{{sortBy === 'name' ? '名称' : '类型'}}排序
+    </text>
+  </view>
+
+  <!-- 衣物列表 - 滚动容器 -->
+  <scroll-view 
+    class="clothes-scroll" 
+    scroll-y 
+    enable-back-to-top
+    scroll-top="{{scrollTop}}"
+    bindscrolltolower="onScrollToLower"
+    bindscroll="onScroll"
+  >
+    <!-- 网格视图 -->
+    <view class="clothes-list" wx:if="{{displayList.length > 0 && viewMode === 'grid'}}">
+      <view class="clothes-grid">
+        <view class="clothes-item" wx:for="{{displayList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+          <!-- 图片懒加载 -->
+          <image 
+            class="clothes-image" 
+            src="{{item.imageError ? '/assets/images/default-cloth.png' : (item.image || '/assets/images/default-cloth.png')}}" 
+            mode="aspectFill"
+            lazy-load
+            bindload="onImageLoad"
+            binderror="onImageError"
+            data-index="{{index}}"
+          ></image>
+          <!-- 季节标签浮层 -->
+          <view class="season-badge">{{item.season}}</view>
+          <view class="clothes-info">
+            <text class="clothes-name">{{item.name}}</text>
+            <view class="clothes-tags">
+              <text class="tag tag-type">{{item.type}}</text>
+            </view>
+            <view class="clothes-color" wx:if="{{item.color}}">
+              <view class="color-dot" style="background-color: {{item.colorValue || item.color}}"></view>
+              <text class="color-text">{{item.color}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 列表视图 -->
+    <view class="clothes-list-view" wx:if="{{displayList.length > 0 && viewMode === 'list'}}">
+      <view class="clothes-list-item" wx:for="{{displayList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image 
+          class="list-image" 
+          src="{{item.imageError ? '/assets/images/default-cloth.png' : (item.image || '/assets/images/default-cloth.png')}}" 
+          mode="aspectFill"
+          lazy-load
+          bindload="onImageLoad"
+          binderror="onImageError"
+          data-index="{{index}}"
+        ></image>
+        <view class="list-info">
+          <text class="list-name">{{item.name}}</text>
+          <view class="list-tags">
+            <text class="tag tag-season">{{item.season}}</text>
+            <text class="tag tag-type">{{item.type}}</text>
+          </view>
+          <view class="list-color" wx:if="{{item.color}}">
+            <view class="color-dot" style="background-color: {{item.colorValue || item.color}}"></view>
+            <text class="color-text">{{item.color}}</text>
+          </view>
+        </view>
+        <view class="list-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && displayList.length > 0}}">
+      <view class="loading-spinner-small"></view>
+      <text class="load-text">加载更多...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && displayList.length > 0}}">
+      <text class="no-more-text">— 没有更多了 —</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{displayList.length === 0 && !loading}}">
+      <image class="empty-icon" src="/assets/images/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">还没有衣物</text>
+      <text class="empty-hint">点击下方"录入"添加第一件吧</text>
+      <view class="empty-btn" bindtap="goToAdd">去添加</view>
+    </view>
+  </scroll-view>
+
+  <!-- 回到顶部按钮 -->
+  <view class="back-top" wx:if="{{scrollTop > 500}}" bindtap="scrollToTop">
+    <text class="back-top-icon">↑</text>
   </view>
 </view>

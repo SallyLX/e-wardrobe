@@ -1,4 +1,6 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "电子衣橱"
+  "navigationBarTitleText": "电子衣橱",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }
