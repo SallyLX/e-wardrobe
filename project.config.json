@@ -38,10 +38,7 @@
     "minifyWXSS": true,
     "disableUseStrict": false,
     "showES6CompileOption": false,
-    "useCompilerPlugins": [
-      "typescript",
-      "scss"
-    ]
+    "useCompilerPlugins": []
   },
   "compileType": "miniprogram",
   "libVersion": "2.19.4",
