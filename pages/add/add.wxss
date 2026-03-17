@@ -1,23 +1,69 @@
 /* pages/add/add.wxss */
 
 .add-container {
-  min-height: 100vh;
+  padding: 20rpx;
+  padding-bottom: 100rpx;
   background-color: #f5f5f5;
-  padding-bottom: 40rpx;
+  min-height: 100vh;
 }
 
 /* 表单区块 */
 .form-section {
-  background: #fff;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
   margin-bottom: 20rpx;
-  padding: 20rpx;
 }
 
 .section-title {
-  font-size: 30rpx;
-  font-weight: bold;
+  font-size: 32rpx;
+  font-weight: 600;
   color: #333;
-  margin-bottom: 20rpx;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #07c160;
+}
+
+/* AI 识别区域 */
+.ai-recognize-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.btn-camera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.btn-camera::after {
+  border: none;
+}
+
+.btn-camera[disabled] {
+  background: linear-gradient(135deg, #a0e9c5 0%, #8fe0b3 100%);
+  color: #fff;
+}
+
+.camera-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.ai-tips {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
 }
 
 /* 图片上传 */
@@ -25,39 +71,120 @@
   width: 100%;
   height: 400rpx;
   border: 2rpx dashed #ddd;
-  border-radius: 16rpx;
-  overflow: hidden;
+  border-radius: 12rpx;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  background-color: #fafafa;
 }
 
 .preview-image {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .upload-placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   color: #999;
 }
 
 .upload-icon {
   font-size: 80rpx;
-  line-height: 1;
+  color: #ccc;
+  margin-bottom: 16rpx;
 }
 
 .upload-text {
   font-size: 28rpx;
-  margin-top: 16rpx;
+}
+
+/* AI 识别按钮 */
+.recognize-actions {
+  margin-top: 20rpx;
+}
+
+.btn-recognize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72rpx;
+  background-color: #f0f9f4;
+  color: #07c160;
+  font-size: 28rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #07c160;
+}
+
+.btn-recognize::after {
+  border: none;
+}
+
+.btn-recognize[disabled] {
+  background-color: #f5f5f5;
+  color: #ccc;
+  border-color: #ddd;
+}
+
+.recognize-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 识别结果 */
+.recognized-result {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #f0f9f4;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #07c160;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.result-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.result-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #07c160;
+}
+
+.result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.result-tag {
+  padding: 8rpx 20rpx;
+  background-color: #fff;
+  color: #333;
+  font-size: 26rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid #07c160;
+}
+
+.result-confidence {
+  font-size: 24rpx;
+  color: #999;
 }
 
 /* 表单项 */
 .form-item {
-  margin-bottom: 24rpx;
+  margin-bottom: 28rpx;
 }
 
 .form-item:last-child {
@@ -68,14 +195,18 @@
   display: block;
   font-size: 28rpx;
   color: #666;
-  margin-bottom: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.required {
+  color: #ff4444;
 }
 
 .form-input {
   width: 100%;
   height: 80rpx;
   padding: 0 20rpx;
-  background: #f5f5f5;
+  background-color: #f8f8f8;
   border-radius: 8rpx;
   font-size: 28rpx;
   box-sizing: border-box;
@@ -83,9 +214,9 @@
 
 .form-textarea {
   width: 100%;
-  height: 200rpx;
+  min-height: 160rpx;
   padding: 20rpx;
-  background: #f5f5f5;
+  background-color: #f8f8f8;
   border-radius: 8rpx;
   font-size: 28rpx;
   box-sizing: border-box;
@@ -93,7 +224,7 @@
 
 /* 颜色选择器 */
 .color-picker {
-  
+  width: 100%;
 }
 
 .color-options {
@@ -107,20 +238,31 @@
   width: 60rpx;
   height: 60rpx;
   border-radius: 50%;
-  border: 4rpx solid transparent;
-  box-sizing: border-box;
+  border: 3rpx solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
 }
 
 .color-option.active {
-  border-color: #1296db;
-  box-shadow: 0 0 0 4rpx rgba(18, 150, 219, 0.2);
+  border-color: #07c160;
+  transform: scale(1.1);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.color-check {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
 }
 
 .color-input {
   margin-top: 0;
 }
 
-/* 标签选项 */
+/* 标签选择 */
 .tag-options {
   display: flex;
   flex-wrap: wrap;
@@ -129,40 +271,54 @@
 
 .tag-option {
   padding: 16rpx 32rpx;
-  background: #f5f5f5;
-  border-radius: 8rpx;
+  background-color: #f8f8f8;
+  border-radius: 30rpx;
   font-size: 28rpx;
   color: #666;
+  border: 2rpx solid transparent;
   transition: all 0.2s;
 }
 
 .tag-option.active {
-  background: #e6f7ff;
-  color: #1296db;
-  border: 2rpx solid #1296db;
+  background-color: #07c160;
+  color: #fff;
+  border-color: #07c160;
 }
 
-/* 提交按钮 */
+/* 表单操作 */
 .form-actions {
-  padding: 40rpx 20rpx;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+}
+
+.btn-reset {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #fff;
+  color: #666;
+  font-size: 32rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #ddd;
+}
+
+.btn-reset::after {
+  border: none;
 }
 
 .btn-submit {
-  width: 100%;
-  height: 90rpx;
-  background: linear-gradient(135deg, #1296db 0%, #36cfc9 100%);
+  flex: 2;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: linear-gradient(135deg, #07c160 0%, #06ad56 100%);
   color: #fff;
   font-size: 32rpx;
-  border-radius: 45rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-weight: 500;
+  border-radius: 12rpx;
+  border: none;
 }
 
-.btn-submit:active {
-  opacity: 0.8;
-}
-
-.btn-submit[disabled] {
-  background: #ccc;
+.btn-submit::after {
+  border: none;
 }
