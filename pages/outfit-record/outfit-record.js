@@ -28,6 +28,14 @@ Page({
     // 初始化日期
     this.initDate()
     
+    // 处理日期参数（从日历跳转）
+    if (options.date) {
+      this.setData({
+        date: options.date,
+        formattedDate: this.formatDateDisplay(options.date)
+      })
+    }
+    
     // 编辑模式
     if (options.id) {
       this.loadOutfit(options.id)
@@ -225,15 +233,15 @@ Page({
         if (index !== -1) {
           outfits[index] = outfit
         }
+        // 编辑模式下不增加穿着次数
       } else {
         // 新建模式：添加记录
         outfits.push(outfit)
+        // 只在新建时更新衣物穿着次数
+        this.updateWearCount(outfit.items)
       }
       
       wx.setStorageSync('outfits', outfits)
-      
-      // 更新衣物穿着次数
-      this.updateWearCount(outfit.items)
       
       util.hideLoading()
       util.showToast('保存成功', 'success')

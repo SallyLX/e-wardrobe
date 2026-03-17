@@ -186,7 +186,7 @@ Component({
 
     // 去添加单品
     goToAdd() {
-      wx.switchTab({
+      wx.navigateTo({
         url: '/pages/add/add'
       })
     },
