@@ -1,0 +1,36 @@
+<!--pages/detail/detail.wxml-->
+<view class="detail-container">
+  <!-- 图片区域 -->
+  <view class="image-section">
+    <image class="cloth-image" src="{{cloth.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 信息区域 -->
+  <view class="info-section">
+    <text class="cloth-name">{{cloth.name}}</text>
+    
+    <view class="info-tags">
+      <text class="tag tag-season">{{cloth.season}}</text>
+      <text class="tag tag-type">{{cloth.type}}</text>
+      <view wx:if="{{cloth.color}}" class="tag tag-color">
+        <view class="color-dot" style="background-color: {{cloth.colorValue || cloth.color}}"></view>
+        <text>{{cloth.color}}</text>
+      </view>
+    </view>
+
+    <view class="info-item" wx:if="{{cloth.remark}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{cloth.remark}}</text>
+    </view>
+
+    <view class="info-item">
+      <text class="info-label">添加时间</text>
+      <text class="info-value">{{cloth.createTime}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn-delete" bindtap="deleteCloth">删除衣物</button>
+  </view>
+</view>

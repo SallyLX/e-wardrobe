@@ -1,0 +1,54 @@
+<!--pages/mine/mine.wxml-->
+<view class="mine-container">
+  <!-- 用户信息 -->
+  <view class="user-section">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-text">
+        <text class="user-name">{{userInfo.nickName || '点击登录'}}</text>
+        <text class="user-desc">{{isLoggedIn ? '管理你的衣橱' : '登录后使用更多功能'}}</text>
+      </view>
+    </view>
+    <button wx:if="{{!isLoggedIn}}" class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">登录</button>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-section">
+    <view class="stats-item" bindtap="goToWardrobe">
+      <text class="stats-num">{{totalCount}}</text>
+      <text class="stats-label">全部衣物</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-num">{{typeCount}}</text>
+      <text class="stats-label">分类数</text>
+    </view>
+    <view class="stats-item">
+      <text class="stats-num">{{recentCount}}</text>
+      <text class="stats-label">本月新增</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goToWardrobe">
+      <view class="menu-icon">👕</view>
+      <text class="menu-text">我的衣橱</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="clearData">
+      <view class="menu-icon">🗑️</view>
+      <text class="menu-text">清空数据</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon">ℹ️</view>
+      <text class="menu-text">关于我们</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>v0.1.0</text>
+  </view>
+</view>
