@@ -78,7 +78,7 @@
       <view class="clothes-list-item" wx:for="{{displayList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
         <image 
           class="list-image" 
-          src="{{item.imageError ? '' : (item.image || '')}}" 
+          src="{{item.imageError ? '/assets/images/default-cloth.png' : (item.image || '/assets/images/default-cloth.png')}}" 
           mode="aspectFill"
           lazy-load
           bindload="onImageLoad"

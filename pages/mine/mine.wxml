@@ -3,7 +3,7 @@
   <!-- 用户信息 -->
   <view class="user-section">
     <view class="user-info">
-      <image class="user-avatar" src="{{userInfo.avatarUrl || ''}}" mode="aspectFill"></image>
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/assets/images/default-avatar.png'}}" mode="aspectFill"></image>
       <view class="user-text">
         <text class="user-name">{{userInfo.nickName || '点击登录'}}</text>
         <text class="user-desc">{{isLoggedIn ? '管理你的衣橱' : '登录后使用更多功能'}}</text>

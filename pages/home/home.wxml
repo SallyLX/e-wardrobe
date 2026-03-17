@@ -118,7 +118,7 @@
     <view class="section-title">最近添加</view>
     <view class="recent-list" wx:if="{{recentList.length > 0}}">
       <view class="recent-item" wx:for="{{recentList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
-        <image class="recent-image" src="{{item.image || ''}}" mode="aspectFill" lazy-load></image>
+        <image class="recent-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
         <view class="recent-info">
           <text class="recent-name">{{item.name}}</text>
           <view class="recent-tags">

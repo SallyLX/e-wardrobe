@@ -2,7 +2,7 @@
 <view class="detail-container">
   <!-- 图片区域 -->
   <view class="image-section">
-    <image class="cloth-image" src="{{cloth.image || ''}}" mode="aspectFill"></image>
+    <image class="cloth-image" src="{{cloth.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
   </view>
 
   <!-- 信息区域 -->
