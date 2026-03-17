@@ -35,11 +35,7 @@
       <text class="menu-text">我的衣橱</text>
       <text class="menu-arrow">›</text>
     </view>
-    <view class="menu-item" bindtap="clearData">
-      <view class="menu-icon">D</view>
-      <text class="menu-text">清空数据</text>
-      <text class="menu-arrow">›</text>
-    </view>
+    
     <view class="menu-item" bindtap="showAbout">
       <view class="menu-icon">i</view>
       <text class="menu-text">关于我们</text>
@@ -49,6 +45,6 @@
 
   <!-- 版本信息 -->
   <view class="version-info">
-    <text>v0.1.0</text>
+    <text>v0.3.0</text>
   </view>
 </view>
