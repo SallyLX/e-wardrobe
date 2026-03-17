@@ -26,8 +26,7 @@
       <!-- AI 识别按钮（已有图片时显示） -->
       <view wx:if="{{imagePath && !showRecognizedResult}}" class="recognize-actions">
         <button class="btn-recognize" bindtap="recognizeImage" disabled="{{isRecognizing}}">
-          <text class="recognize-icon">AI</text>
-          <text>{{isRecognizing ? 'AI 识别中...' : 'AI 识别'}}</text>
+          <text>{{isRecognizing ? '识别中...' : 'AI 识别'}}</text>
         </button>
       </view>
       
@@ -103,4 +102,4 @@
       <button class="btn-submit" form-type="submit">保存衣物</button>
     </view>
   </form>
-</view>
+</view></view>
