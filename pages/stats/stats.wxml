@@ -1,0 +1,152 @@
+<!--pages/stats/stats.wxml-->
+<view class="stats-container">
+  <!-- 时间范围选择器 -->
+  <view class="time-range-selector">
+    <view 
+      class="range-item {{currentTimeRange === index ? 'active' : ''}}" 
+      wx:for="{{timeRangeOptions}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="onTimeRangeChange"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在统计...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 统计概览 -->
+    <view class="overview-section">
+      <view class="overview-card">
+        <view class="overview-item">
+          <text class="overview-number">{{overview.totalOutfits}}</text>
+          <text class="overview-label">搭配次数</text>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <text class="overview-number">{{overview.totalItems}}</text>
+          <text class="overview-label">单品数量</text>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <text class="overview-number">{{overview.avgWearCount}}</text>
+          <text class="overview-label">平均穿着</text>
+        </view>
+      </view>
+      
+      <view class="overview-tags">
+        <view class="tag tag-hot" wx:if="{{overview.hotItemCount > 0}}">
+          <text class="tag-icon">🔥</text>
+          <text class="tag-text">{{overview.hotItemCount}}件高频单品</text>
+        </view>
+        <view class="tag tag-cold" wx:if="{{overview.coldItemCount > 0}}">
+          <text class="tag-icon">❄️</text>
+          <text class="tag-text">{{overview.coldItemCount}}件冷门单品</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高频单品 TOP 5 -->
+    <view class="section hot-section" wx:if="{{hotItems.length > 0}}">
+      <view class="section-header">
+        <view class="section-title-wrapper">
+          <text class="section-icon">🔥</text>
+          <text class="section-title">高频单品 TOP {{hotItems.length}}</text>
+        </view>
+        <text class="section-desc">近7天穿着3次以上</text>
+      </view>
+      
+      <view class="items-list">
+        <view class="item-card hot-item" wx:for="{{hotItems}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+          <view class="rank-badge">{{index + 1}}</view>
+          <image class="item-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-category">{{item.category}}</text>
+          </view>
+          <view class="wear-info">
+            <text class="wear-count">{{item.wearCount}}次</text>
+            <view class="progress-bar">
+              <view class="progress-fill" style="width: {{item.wearCount / 20 * 100}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 冷门单品提醒 -->
+    <view class="section cold-section" wx:if="{{coldItems.length > 0}}">
+      <view class="section-header">
+        <view class="section-title-wrapper">
+          <text class="section-icon">❄️</text>
+          <text class="section-title">冷门单品提醒</text>
+        </view>
+        <text class="section-desc">超过30天未穿着</text>
+      </view>
+      
+      <view class="items-list">
+        <view class="item-card cold-item" wx:for="{{coldItems}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+          <image class="item-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-category">{{item.category}}</text>
+          </view>
+          <view class="cold-badge">
+            <text class="cold-days">{{item.lastWearDaysAgo}}天未穿</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="cold-tip" wx:if="{{coldItems.length >= 3}}">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">衣橱中有{{coldItems.length}}件单品长期闲置，建议整理或重新搭配</text>
+      </view>
+    </view>
+
+    <!-- 全部单品列表 -->
+    <view class="section all-section">
+      <view class="section-header">
+        <text class="section-title">全部单品</text>
+        <text class="section-count">{{allItems.length}}件</text>
+      </view>
+      
+      <view class="items-list" wx:if="{{allItems.length > 0}}">
+        <view class="item-row" wx:for="{{allItems}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+          <image class="row-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="row-info">
+            <view class="row-top">
+              <text class="row-name">{{item.name}}</text>
+              <view class="row-badges">
+                <text class="badge badge-hot" wx:if="{{item.isHot}}">高频</text>
+                <text class="badge badge-cold" wx:if="{{item.isCold}}">冷门</text>
+              </view>
+            </view>
+            <view class="row-meta">
+              <text class="row-category">{{item.category}}</text>
+              <text class="row-last">上次穿着: {{item.lastWearDate}}</text>
+            </view>
+          </view>
+          <view class="row-wear">
+            <text class="row-count">{{item.wearCount}}</text>
+            <text class="row-unit">次</text>
+          </view>
+          <view class="progress-vertical">
+            <view class="progress-fill-vertical" style="height: {{item.wearCount / 20 * 100}}%"></view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view class="empty-state" wx:else>
+        <image class="empty-image" src="/assets/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">还没有衣物数据</text>
+        <view class="empty-btn" bindtap="goToAdd">去添加衣物</view>
+      </view>
+    </view>
+  </block>
+</view>

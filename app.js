@@ -8,20 +8,69 @@ App({
     // v0.2.0 新增
     weatherCache: null,   // 天气缓存
     lastWeatherUpdate: 0, // 天气更新时间戳
-    recommendationCache: null // 推荐缓存
+    recommendationCache: null, // 推荐缓存
+    
+    // v0.4.0 新增
+    cloudEnvId: null,     // 云开发环境 ID
+    cloudReady: false     // 云开发是否就绪
   },
 
   onLaunch() {
     // 初始化云开发
     if (wx.cloud) {
-      wx.cloud.init({
-        env: 'your-env-id', // 替换为你的云开发环境ID
-        traceUser: true
-      })
+      this.initCloud()
+    } else {
+      console.warn('[App] 当前环境不支持云开发，图像识别将使用模拟数据')
     }
     
     // 加载本地存储的衣物数据
     this.loadClothesData()
+  },
+
+  /**
+   * 初始化云开发环境
+   */
+  initCloud() {
+    // 云开发环境 ID（请在微信公众平台云开发控制台获取）
+    // 替换为你的实际环境 ID，例如：cloud1-xxx
+    const cloudEnvId = 'your-env-id' // TODO: 替换为真实环境 ID
+    
+    wx.cloud.init({
+      env: cloudEnvId,
+      traceUser: true
+    })
+    
+    this.globalData.cloudEnvId = cloudEnvId
+    
+    // 验证云开发环境是否可用
+    this.checkCloudReady()
+  },
+
+  /**
+   * 检查云开发环境是否就绪
+   */
+  async checkCloudReady() {
+    try {
+      // 尝试获取云开发环境信息
+      const result = await wx.cloud.callFunction({
+        name: 'imageRecognize',
+        data: { action: 'ping' }
+      }).catch(() => null)
+      
+      if (result && result.errMsg === 'cloud.callFunction:ok') {
+        this.globalData.cloudReady = true
+        console.log('[App] 云开发环境就绪')
+      } else {
+        console.warn('[App] 云函数 imageRecognize 未部署或配置错误')
+        console.warn('[App] 请确保：')
+        console.warn('  1. 在微信开发者工具中上传并部署云函数')
+        console.warn('  2. 在云开发控制台设置环境变量：')
+        console.warn('     - BAIDU_API_KEY')
+        console.warn('     - BAIDU_SECRET_KEY')
+      }
+    } catch (error) {
+      console.warn('[App] 云开发环境检查失败:', error)
+    }
   },
 
   // 加载衣物数据

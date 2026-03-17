@@ -5,7 +5,9 @@
     "pages/add/add",
     "pages/mine/mine",
     "pages/detail/detail",
-    "pages/outfit-record/outfit-record"
+    "pages/outfit-record/outfit-record",
+    "pages/calendar/calendar",
+    "pages/stats/stats"
   ],
   "window": {
     "backgroundTextStyle": "light",

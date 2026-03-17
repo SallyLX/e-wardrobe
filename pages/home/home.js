@@ -130,10 +130,24 @@ Page({
     })
   },
 
+  // 跳转到日历页面
+  goToCalendar() {
+    wx.navigateTo({
+      url: '/pages/calendar/calendar'
+    })
+  },
+
   // 跳转到衣橱页面
   goToWardrobe() {
     wx.switchTab({
       url: '/pages/wardrobe/wardrobe'
+    })
+  },
+
+  // 跳转到统计页面
+  goToStats() {
+    wx.navigateTo({
+      url: '/pages/stats/stats'
     })
   },
 

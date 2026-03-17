@@ -1,13 +1,66 @@
 // utils/imageRecognition.js
 /**
- * 图像识别服务 - v0.3.0
- * 模拟 AI 图像识别，实际 API 调用留接口
+ * 图像识别服务 - v0.4.0
+ * 通过云函数调用百度 AI 图像识别 API
  */
 
 /**
- * 模拟识别结果
- * 真实场景下应调用图像识别 API（如百度、腾讯云、阿里云等）
+ * 调用云函数进行图像识别
+ * @param {string} action 操作类型: recognize | color | classify
+ * @param {string} imageBase64 Base64 编码的图片
+ * @returns {Promise<Object>} 识别结果
  */
+const callCloudFunction = async (action, imageBase64) => {
+  try {
+    const result = await wx.cloud.callFunction({
+      name: 'imageRecognize',
+      data: {
+        action,
+        imageBase64
+      }
+    })
+    
+    return result.result
+  } catch (error) {
+    console.error('[ImageRecognition] 云函数调用失败:', error)
+    return {
+      success: false,
+      error: error.message || '云函数调用失败',
+      code: 'CLOUD_FUNCTION_ERROR'
+    }
+  }
+}
+
+/**
+ * 将本地图片转为 Base64
+ * @param {string} filePath 本地图片路径
+ * @returns {Promise<string>} Base64 编码的图片
+ */
+const imageToBase64 = (filePath) => {
+  return new Promise((resolve, reject) => {
+    const fs = wx.getFileSystemManager()
+    fs.readFile({
+      filePath,
+      encoding: 'base64',
+      success: (res) => resolve(res.data),
+      fail: (err) => reject(err)
+    })
+  })
+}
+
+/**
+ * 检查云开发是否已初始化
+ */
+const checkCloudInit = () => {
+  if (!wx.cloud) {
+    console.warn('[ImageRecognition] 当前环境不支持云开发')
+    return false
+  }
+  return true
+}
+
+// ============ 模拟数据（降级方案）============
+
 const mockRecognitionResults = [
   {
     type: '上衣',
@@ -46,28 +99,12 @@ const mockRecognitionResults = [
   }
 ]
 
-/**
- * 模拟 API 延迟
- */
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
-/**
- * 模拟图像识别
- * @param {string} imagePath 图片路径
- * @returns {Promise<Object>} 识别结果
- */
-const recognizeCloth = async (imagePath) => {
-  console.log('[ImageRecognition] 开始识别图片:', imagePath)
-  
-  // 模拟网络延迟
+const mockRecognize = async (imagePath) => {
   await delay(1500 + Math.random() * 1000)
-  
-  // 随机返回模拟结果
   const randomIndex = Math.floor(Math.random() * mockRecognitionResults.length)
   const result = mockRecognitionResults[randomIndex]
-  
-  console.log('[ImageRecognition] 识别完成:', result)
-  
   return {
     success: true,
     data: {
@@ -76,7 +113,6 @@ const recognizeCloth = async (imagePath) => {
       colorName: result.colorName,
       season: result.season,
       confidence: result.confidence,
-      // 可扩展：品牌、材质、风格等
       brand: null,
       material: null,
       style: null
@@ -84,52 +120,76 @@ const recognizeCloth = async (imagePath) => {
   }
 }
 
+// ============ 对外接口 ============
+
 /**
- * 调用真实图像识别 API（预留接口）
+ * 综合识别（颜色 + 类型）
  * @param {string} imagePath 图片路径
- * @param {Object} config API 配置
+ * @param {Object} options 选项
+ * @param {boolean} options.useRealAPI 是否使用真实 API（默认 true）
  * @returns {Promise<Object>} 识别结果
- * 
- * 配置示例:
- * config = {
- *   provider: 'baidu', // baidu | tencent | aliyun
- *   apiKey: 'xxx',
- *   secretKey: 'xxx'
- * }
  */
-const recognizeWithRealAPI = async (imagePath, config) => {
-  // TODO: 实现真实 API 调用
-  // 示例流程：
-  // 1. 读取图片文件并转为 base64
-  // 2. 调用对应云服务商的图像识别 API
-  // 3. 解析返回结果并标准化
+const recognizeCloth = async (imagePath, options = {}) => {
+  const { useRealAPI = true } = options
   
-  console.warn('[ImageRecognition] 真实 API 尚未实现，使用模拟数据')
-  return recognizeCloth(imagePath)
+  console.log('[ImageRecognition] 开始识别图片:', imagePath)
+  
+  // 检查云开发环境
+  if (useRealAPI && checkCloudInit()) {
+    try {
+      // 转换图片为 Base64
+      const imageBase64 = await imageToBase64(imagePath)
+      
+      // 调用云函数
+      const result = await callCloudFunction('recognize', imageBase64)
+      
+      if (result.success) {
+        console.log('[ImageRecognition] 百度 AI 识别完成:', result.data)
+        return result
+      } else {
+        console.warn('[ImageRecognition] 云函数返回失败，降级使用模拟数据:', result.error)
+      }
+    } catch (error) {
+      console.error('[ImageRecognition] 真实 API 调用失败，降级使用模拟数据:', error)
+    }
+  }
+  
+  // 降级到模拟数据
+  console.log('[ImageRecognition] 使用模拟数据')
+  return mockRecognize(imagePath)
 }
 
 /**
- * 颜色识别（独立接口）
- * 从图片中提取主要颜色
+ * 颜色识别
  * @param {string} imagePath 图片路径
+ * @param {Object} options 选项
  * @returns {Promise<Object>} 颜色识别结果
  */
-const recognizeColor = async (imagePath) => {
-  await delay(800)
+const recognizeColor = async (imagePath, options = {}) => {
+  const { useRealAPI = true } = options
   
+  if (useRealAPI && checkCloudInit()) {
+    try {
+      const imageBase64 = await imageToBase64(imagePath)
+      const result = await callCloudFunction('color', imageBase64)
+      
+      if (result.success) {
+        return result
+      }
+    } catch (error) {
+      console.error('[ImageRecognition] 颜色识别失败:', error)
+    }
+  }
+  
+  // 降级
+  await delay(800)
   const colors = [
     { color: '#000000', name: '黑色' },
     { color: '#ffffff', name: '白色' },
     { color: '#808080', name: '灰色' },
     { color: '#ff0000', name: '红色' },
-    { color: '#0000ff', name: '蓝色' },
-    { color: '#00ff00', name: '绿色' },
-    { color: '#ffff00', name: '黄色' },
-    { color: '#ffc0cb', name: '粉色' },
-    { color: '#8b4513', name: '棕色' },
-    { color: '#800080', name: '紫色' }
+    { color: '#0000ff', name: '蓝色' }
   ]
-  
   const randomColor = colors[Math.floor(Math.random() * colors.length)]
   
   return {
@@ -143,17 +203,32 @@ const recognizeColor = async (imagePath) => {
 }
 
 /**
- * 品类识别（独立接口）
+ * 品类识别
  * @param {string} imagePath 图片路径
+ * @param {Object} options 选项
  * @returns {Promise<Object>} 品类识别结果
  */
-const recognizeType = async (imagePath) => {
-  await delay(600)
+const recognizeType = async (imagePath, options = {}) => {
+  const { useRealAPI = true } = options
   
+  if (useRealAPI && checkCloudInit()) {
+    try {
+      const imageBase64 = await imageToBase64(imagePath)
+      const result = await callCloudFunction('classify', imageBase64)
+      
+      if (result.success) {
+        return result
+      }
+    } catch (error) {
+      console.error('[ImageRecognition] 品类识别失败:', error)
+    }
+  }
+  
+  // 降级
+  await delay(600)
   const types = ['上衣', '裤子', '裙子', '外套', '鞋子', '配饰']
   const randomType = types[Math.floor(Math.random() * types.length)]
   
-  // 根据类型推断适用季节
   const seasonMap = {
     '上衣': ['春季', '秋季'],
     '裤子': ['春季', '夏季', '秋季', '冬季'],
@@ -183,13 +258,14 @@ const recognizeType = async (imagePath) => {
  * @returns {Promise<Object>} 综合识别结果
  */
 const comprehensiveRecognize = async (imagePath, options = {}) => {
-  const { useRealAPI = false, apiConfig = null } = options
-  
-  if (useRealAPI && apiConfig) {
-    return recognizeWithRealAPI(imagePath, apiConfig)
-  }
-  
-  return recognizeCloth(imagePath)
+  return recognizeCloth(imagePath, options)
+}
+
+/**
+ * 调用真实 API（保留兼容）
+ */
+const recognizeWithRealAPI = async (imagePath, config) => {
+  return recognizeCloth(imagePath, { useRealAPI: true })
 }
 
 module.exports = {

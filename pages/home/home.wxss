@@ -347,6 +347,11 @@
   background: #fffbe6;
 }
 
+.stats-icon {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa07a 100%);
+  color: #fff;
+}
+
 .action-text {
   font-size: 28rpx;
   color: #333;

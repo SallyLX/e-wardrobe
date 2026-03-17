@@ -98,6 +98,14 @@
         <view class="action-icon outfit-icon">O</view>
         <text class="action-text">记录穿搭</text>
       </view>
+      <view class="action-item" bindtap="goToCalendar">
+        <view class="action-icon calendar-icon">📅</view>
+        <text class="action-text">穿搭日历</text>
+      </view>
+      <view class="action-item" bindtap="goToStats">
+        <view class="action-icon stats-icon">📊</view>
+        <text class="action-text">穿着统计</text>
+      </view>
       <view class="action-item" bindtap="goToAdd">
         <view class="action-icon add-icon">+</view>
         <text class="action-text">添加衣物</text>

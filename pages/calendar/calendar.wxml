@@ -1,0 +1,110 @@
+<!--pages/calendar/calendar.wxml-->
+<view class="calendar-container">
+  <!-- 月份导航 -->
+  <view class="month-nav">
+    <view class="nav-btn prev" bindtap="prevMonth">
+      <text class="nav-arrow">‹</text>
+    </view>
+    <text class="month-title">{{currentMonthStr}}</text>
+    <view class="nav-btn next" bindtap="nextMonth">
+      <text class="nav-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 星期标题 -->
+  <view class="week-header">
+    <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 日历网格 -->
+  <view class="calendar-grid">
+    <view 
+      class="calendar-day {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.hasOutfit ? 'has-outfit' : ''}}"
+      wx:for="{{calendarDays}}" 
+      wx:key="dateStr"
+      bindtap="onDateTap"
+      bindlongpress="onDateLongPress"
+      data-date-str="{{item.dateStr}}"
+      data-has-outfit="{{item.hasOutfit}}"
+      data-outfit="{{item.outfit}}"
+      data-is-current-month="{{item.isCurrentMonth}}"
+    >
+      <!-- 日期数字 -->
+      <view class="day-number">{{item.day}}</view>
+      
+      <!-- 搭配缩略图 -->
+      <view class="outfit-indicator" wx:if="{{item.hasOutfit && item.thumbnail}}">
+        <image class="outfit-thumb" src="{{item.thumbnail}}" mode="aspectFill"></image>
+        <view class="outfit-count" wx:if="{{item.outfit.items.length > 1}}">
+          {{item.outfit.items.length}}
+        </view>
+      </view>
+      
+      <!-- 有记录但无图片的标记 -->
+      <view class="outfit-dot" wx:elif="{{item.hasOutfit}}"></view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <text class="stats-title">本月穿搭</text>
+      <text class="stats-count">{{calendarDays.filter(d => d.hasOutfit && d.isCurrentMonth).length}} 天</text>
+    </view>
+    <view class="quick-record" bindtap="goToRecord">
+      <text class="quick-icon">+</text>
+      <text class="quick-text">记录今日穿搭</text>
+    </view>
+  </view>
+</view>
+
+<!-- 搭配详情弹窗 -->
+<view class="detail-mask" wx:if="{{showDetail}}" bindtap="closeDetail" catchtouchmove="preventBubble">
+  <view class="detail-popup" catchtap="preventBubble">
+    <!-- 关闭按钮 -->
+    <view class="detail-close" bindtap="closeDetail">
+      <text class="close-icon">×</text>
+    </view>
+    
+    <!-- 日期 -->
+    <view class="detail-date">{{currentOutfit ? formatDateDisplay(currentOutfit.date) : ''}}</view>
+    
+    <!-- 单品列表 -->
+    <view class="detail-items" wx:if="{{currentOutfit && currentOutfit.items}}">
+      <view class="detail-item" wx:for="{{currentOutfit.items}}" wx:key="id">
+        <image class="detail-item-image" src="{{item.image || '/assets/images/default-cloth.png'}}" mode="aspectFill"></image>
+        <view class="detail-item-info">
+          <text class="detail-item-name">{{item.name}}</text>
+          <text class="detail-item-type">{{item.type}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 备注 -->
+    <view class="detail-note" wx:if="{{currentOutfit && currentOutfit.note}}">
+      <text class="note-label">备注：</text>
+      <text class="note-content">{{currentOutfit.note}}</text>
+    </view>
+    
+    <!-- 标签 -->
+    <view class="detail-tags" wx:if="{{currentOutfit && currentOutfit.tags && currentOutfit.tags.length > 0}}">
+      <view class="detail-tag" wx:for="{{currentOutfit.tags}}" wx:key="*this">{{item}}</view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="detail-actions">
+      <view class="action-btn reuse" bindtap="onDetailReuse">
+        <text class="action-icon">📋</text>
+        <text class="action-text">复用</text>
+      </view>
+      <view class="action-btn edit" bindtap="onDetailEdit">
+        <text class="action-icon">✏️</text>
+        <text class="action-text">编辑</text>
+      </view>
+      <view class="action-btn delete" bindtap="onDetailDelete">
+        <text class="action-icon">🗑️</text>
+        <text class="action-text">删除</text>
+      </view>
+    </view>
+  </view>
+</view>
